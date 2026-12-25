@@ -7,6 +7,7 @@ VAGRANTFILE_API_VERSION = "2"
 PLAYBOOK = "infrastructure/ansible/playbook-development.yml"
 
 Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
+  config.ssh.extra_args = ["-t", "cd /vagrant; bash --login"]
   config.vm.define "docker", primary: true do |docker|
     docker.vm.hostname = "our-source-docker"
 
